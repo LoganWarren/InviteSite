@@ -3,84 +3,260 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172b22">
-  <title>A little letter for you</title>
+  <meta name="theme-color" content="#15221a">
+  <title>A weekend in Pittsburgh</title>
   <style>
+    :root {
+      color-scheme: dark;
+      --forest: #15221a;
+      --moss: #26382a;
+      --bark: #30241e;
+      --cream: #f5ead2;
+      --muted: #d2c6ab;
+      --gold: #dfbd81;
+      --line: #756347;
+    }
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 2rem 1rem;
-      background: radial-gradient(ellipse at top, #36513d, #172b22 70%);
-      color: #263a2b;
-      font: 1.1rem/1.55 Georgia, serif;
+      background: radial-gradient(ellipse at 50% 0%, #384736, transparent 46rem), var(--forest);
+      color: var(--cream);
+      font: 1rem/1.6 system-ui, sans-serif;
     }
-
-    .letter {
-      width: min(100%, 32rem);
-      padding: clamp(1.5rem, 6vw, 3.5rem);
-      border: 1px solid #b9a77f;
-      border-radius: 1.5rem;
-      background: #f7f0dc;
-      box-shadow: 0 1rem 3rem #08160d80;
-      text-align: center;
+    a, button { color: inherit; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 5px;
     }
-
-    .mushroom { margin: 0; font-size: 2.5rem; }
-    h1, h2 { line-height: 1.15; }
-    h1 { font-size: clamp(2rem, 7vw, 3rem); }
-    h2 { margin: 1.5rem 0 .75rem; font-size: 1.8rem; }
-
-    details { margin-top: 1.5rem; }
-
-    summary {
-      display: list-item;
-      width: fit-content;
-      margin-inline: auto;
-      padding: .7rem 1.25rem;
-      border-radius: 2rem;
-      background: #304c38;
-      color: #fff8e8;
-      cursor: pointer;
+    .shell { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-block: 1rem; border-bottom: 1px solid var(--line);
     }
-
-    summary:focus-visible {
-      outline: 3px solid #825237;
-      outline-offset: 4px;
+    .nav-home { text-decoration: none; font-family: Georgia, serif; }
+    .button {
+      display: inline-block; padding: .45rem 1rem; border: 1px solid var(--gold);
+      border-radius: 999px; background: var(--bark); text-decoration: none;
+      font: inherit; cursor: pointer;
     }
-
-    ul {
-      width: fit-content;
-      margin: 1.25rem auto;
-      padding-left: 1.4rem;
-      text-align: left;
+    .button:hover { background: #4b3728; }
+    [hidden] { display: none !important; }
+    h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; line-height: 1.08; }
+    h1 { font-size: clamp(2.75rem, 9vw, 6rem); letter-spacing: -.045em; margin: .25em auto; }
+    h2 { font-size: clamp(1.85rem, 4vw, 2.7rem); margin: 0 0 1rem; }
+    h3 { font-size: 1.3rem; margin: 0; }
+    .hero { text-align: center; padding: clamp(2rem, 8vw, 5rem) 0; }
+    .hero h1 { max-width: 13ch; }
+    .hero p { max-width: 36ch; margin: 1rem auto 0; color: var(--muted); }
+    .mushrooms { font-size: 2rem; letter-spacing: .3em; }
+    .panels { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem; }
+    .panel {
+      padding: clamp(1.1rem, 4vw, 2rem); border: 1px solid var(--line);
+      border-radius: 1.2rem; background: var(--moss);
     }
-
-    li + li { margin-top: .4rem; }
-    .signature { margin-bottom: 0; font-style: italic; }
+    .menu { background: var(--bark); }
+    .ideas { padding: 0; margin: 0; list-style: none; }
+    .ideas li, .surprise { border-top: 1px solid var(--line); padding: .85rem 0; }
+    .ideas p, .surprise p { margin: .25rem 0 0; color: var(--muted); }
+    summary { cursor: pointer; color: var(--gold); font-family: Georgia, serif; font-size: 1.3rem; }
+    .signoff { text-align: center; padding: 1.5rem 0 2.5rem; }
+    .signature { color: var(--gold); font-family: Georgia, serif; font-style: italic; }
+    .gallery-header { padding: 2rem 0 1rem; }
+    .gallery-header h1 { margin-left: 0; }
+    .gallery-header p { color: var(--muted); }
+    .waterfall {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem;
+      height: min(65vh, 45rem); overflow: hidden; padding-inline: .5rem;
+      mask-image: linear-gradient(transparent, black 8%, black 92%, transparent);
+    }
+    .track { animation: fall 28s linear infinite; }
+    .lane:nth-child(2) .track { animation-duration: 34s; animation-delay: -11s; }
+    .lane:nth-child(3) .track { animation-duration: 31s; animation-delay: -19s; }
+    .strip { display: grid; gap: .75rem; padding-bottom: .75rem; }
+    .snapshot {
+      display: block; width: 100%; height: clamp(9rem, 23vw, 17rem);
+      margin: 0; border: .4rem solid var(--cream); border-bottom-width: 1.1rem;
+      border-radius: .3rem; background: var(--moss); object-fit: cover;
+    }
+    .snapshot.placeholder { display: grid; place-items: center; font-size: 2rem; }
+    @keyframes fall { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+    .gallery[data-still] .waterfall,
+    .gallery[data-reduced] .waterfall { height: auto; mask-image: none; }
+    .gallery[data-still] .track,
+    .gallery[data-reduced] .track { animation: none; }
+    .gallery[data-still] .copy,
+    .gallery[data-reduced] .copy,
+    .gallery[data-still] .repeat,
+    .gallery[data-reduced] .repeat,
+    .gallery[data-reduced] #motion { display: none; }
+    @media (max-width: 40rem) {
+      .panels { grid-template-columns: 1fr; }
+      .waterfall { gap: .35rem; padding-inline: 0; }
+      .snapshot { border-width: .2rem; border-bottom-width: .65rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .track { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <main class="letter">
-    <p class="mushroom" aria-hidden="true">🍄</p>
-    <h1>A little letter for you</h1>
-    <p>I miss you. I have a proposition.</p>
+  <div class="shell">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav-home" href="#invitation">🍄 Invitation</a>
+      <a class="button" href="#scoops">Scoops</a>
+    </nav>
 
-    <details>
-      <summary>Open your invitation</summary>
-      <h2>Will you come visit me in Pittsburgh?</h2>
-      <p>I want a whole weekend with you. Here’s what I’m thinking:</p>
-      <ul>
-        <li>Coffee and a slow morning together</li>
-        <li>A ride up the incline to look out over the city</li>
-        <li>Dinner and a movie curled up on the couch</li>
-      </ul>
-      <p>Text me a weekend that works for you. I’ll plan the date.</p>
-      <p class="signature">Love, Logan ♡</p>
-    </details>
-  </main>
+    <main>
+      <div id="invitation">
+        <header class="hero">
+          <div class="mushrooms" aria-hidden="true">☾ 🍄 ✦</div>
+          <h1>Come visit me in Pittsburgh?</h1>
+          <p>I miss you. Come spend a cozy weekend with me. I’ll put dinner on and save you a spot on the couch.</p>
+        </header>
+
+        <div class="panels">
+          <section class="panel">
+            <h2>Date ideas</h2>
+            <!-- Edit the dates here. -->
+            <ul class="ideas">
+              <li><h3>Puzzle night</h3><p>Hot chocolate, a playlist, and a puzzle we swear we’ll finish.</p></li>
+              <li><h3>Paint night</h3><p>Pick a subject for each other and reveal our paintings at the end.</p></li>
+              <li><h3>Pizza date</h3><p>Go out for a pie and argue lovingly over the toppings.</p></li>
+              <li><h3>Christmas market</h3><p>Bundle up, wander downtown, and find something warm to drink.</p></li>
+            </ul>
+            <details class="surprise">
+              <summary>One little surprise</summary>
+              <p>I’m keeping this one a secret until you get here. ♡</p>
+            </details>
+          </section>
+
+          <section class="panel menu">
+            <h2>What I’ll cook for you</h2>
+            <!-- Edit the menu here. -->
+            <ul class="ideas">
+              <li><h3>Creamy Cajun chicken pasta</h3><p>With garlic bread for the extra sauce.</p></li>
+              <li><h3>Tomato soup &amp; grilled cheese</h3><p>For when we come in from the cold.</p></li>
+              <li><h3>Cinnamon French toast</h3><p>With berries and coffee the next morning.</p></li>
+            </ul>
+          </section>
+        </div>
+
+        <footer class="signoff">
+          <p>Text me a weekend that works for you.</p>
+          <p class="signature">Love, Logan ♡</p>
+        </footer>
+      </div>
+
+      <section class="gallery" id="scoops" hidden>
+        <header class="gallery-header">
+          <a href="#invitation">← Back to the invitation</a>
+          <h1 tabindex="-1">Scoops</h1>
+          <p id="photo-note">Scoops photos coming soon. 🐾</p>
+          <button class="button" id="motion" type="button" hidden>View still photos</button>
+        </header>
+        <div class="waterfall" id="waterfall" aria-label="Photos of Scoops"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Upload your photos beside index.html, then add each filename here.
+    // Example: { src: "scoops-01.jpg", alt: "Scoops curled up on the couch" },
+    const photos = [
+    ];
+
+    const invitation = document.querySelector("#invitation");
+    const gallery = document.querySelector("#scoops");
+    const waterfall = document.querySelector("#waterfall");
+    const photoNote = document.querySelector("#photo-note");
+    const motionButton = document.querySelector("#motion");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    function makeSnapshot(photo, repeated) {
+      if (!photo) {
+        const placeholder = document.createElement("div");
+        placeholder.className = "snapshot placeholder";
+        placeholder.setAttribute("aria-hidden", "true");
+        placeholder.textContent = "🐾";
+        return placeholder;
+      }
+
+      const image = new Image();
+      image.className = "snapshot";
+      image.alt = repeated ? "" : photo.alt;
+      image.decoding = "async";
+      image.addEventListener("error", () => replaceMissingPhoto(image));
+      image.src = photo.src;
+      return image;
+    }
+
+    function replaceMissingPhoto(image) {
+      const placeholder = makeSnapshot(null);
+      placeholder.classList.toggle("repeat", image.classList.contains("repeat"));
+      image.replaceWith(placeholder);
+    }
+
+    function buildWaterfall() {
+      for (let column = 0; column < 3; column++) {
+        const lane = document.createElement("div");
+        lane.className = "lane";
+        const track = document.createElement("div");
+        track.className = "track";
+        const strip = document.createElement("div");
+        strip.className = "strip";
+        const columnPhotos = photos.filter((_, index) => index % 3 === column);
+        const sequence = columnPhotos.length ? columnPhotos : photos;
+        const count = Math.max(sequence.length, 6);
+
+        for (let index = 0; index < count; index++) {
+          const repeated = index >= (photos.length ? columnPhotos.length : 1);
+          const snapshot = makeSnapshot(sequence[index % sequence.length], repeated);
+          snapshot.classList.toggle("repeat", repeated);
+          strip.append(snapshot);
+        }
+
+        const copy = strip.cloneNode(true);
+        copy.classList.add("copy");
+        copy.setAttribute("aria-hidden", "true");
+        // Cloned nodes need their own image error handlers.
+        copy.querySelectorAll("img").forEach(image => {
+          image.addEventListener("error", () => replaceMissingPhoto(image));
+        });
+        track.append(strip, copy);
+        lane.append(track);
+        waterfall.append(lane);
+      }
+
+      photoNote.hidden = photos.length > 0;
+      motionButton.hidden = false;
+    }
+
+    function showView(moveFocus = false) {
+      const showScoops = location.hash === "#scoops";
+      invitation.hidden = showScoops;
+      gallery.hidden = !showScoops;
+      if (showScoops && !waterfall.childElementCount) buildWaterfall();
+      document.title = showScoops ? "Scoops" : "A weekend in Pittsburgh";
+      if (moveFocus) {
+        const heading = document.querySelector(showScoops ? "#scoops h1" : "#invitation h1");
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function syncMotionPreference() {
+      gallery.toggleAttribute("data-reduced", reducedMotion.matches);
+    }
+
+    motionButton.addEventListener("click", () => {
+      const still = gallery.toggleAttribute("data-still");
+      motionButton.textContent = still ? "Play waterfall" : "View still photos";
+    });
+    reducedMotion.addEventListener("change", syncMotionPreference);
+    window.addEventListener("hashchange", () => showView(true));
+    syncMotionPreference();
+    showView();
+  </script>
 </body>
 </html>
