@@ -162,8 +162,26 @@
   <script>
     // Upload your photos beside index.html, then add each filename here.
     // Example: { src: "scoops-01.jpg", alt: "Scoops curled up on the couch" },
-    const photos = [
-    ];
+const photos = [
+  "20260501_202812.jpg",
+  "20260501_202825.jpg",
+  "20260605_172002.jpg",
+  "20260623_165950.jpg",
+  "20260706_171255.jpg",
+  "20260718_233944.jpg",
+  "20260727_163312.jpg",
+  "20260917_215027.jpg",
+  "20260921_163929.jpg",
+  "20260921_165218.jpg",
+  "20260930_234524.jpg",
+  "20261001_161848.jpg",
+  "20261002_025110.jpg",
+  "20261014_170232.jpg",
+  "20261017_122641.jpg",
+  "20261117_2214270.jpg",
+  "20261201_224631.jpg",
+  "AISelect_20260705_141704_Gallery.jpg",
+].map(src => ({ src, alt: "Scoops the cat" }));
 
     const invitation = document.querySelector("#invitation");
     const gallery = document.querySelector("#scoops");
