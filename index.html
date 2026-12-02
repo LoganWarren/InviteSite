@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b22">
+  <title>A little letter for you</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      background: radial-gradient(ellipse at top, #36513d, #172b22 70%);
+      color: #263a2b;
+      font: 1.1rem/1.55 Georgia, serif;
+    }
+
+    .letter {
+      width: min(100%, 32rem);
+      padding: clamp(1.5rem, 6vw, 3.5rem);
+      border: 1px solid #b9a77f;
+      border-radius: 1.5rem;
+      background: #f7f0dc;
+      box-shadow: 0 1rem 3rem #08160d80;
+      text-align: center;
+    }
+
+    .mushroom { margin: 0; font-size: 2.5rem; }
+    h1, h2 { line-height: 1.15; }
+    h1 { font-size: clamp(2rem, 7vw, 3rem); }
+    h2 { margin: 1.5rem 0 .75rem; font-size: 1.8rem; }
+
+    details { margin-top: 1.5rem; }
+
+    summary {
+      display: list-item;
+      width: fit-content;
+      margin-inline: auto;
+      padding: .7rem 1.25rem;
+      border-radius: 2rem;
+      background: #304c38;
+      color: #fff8e8;
+      cursor: pointer;
+    }
+
+    summary:focus-visible {
+      outline: 3px solid #825237;
+      outline-offset: 4px;
+    }
+
+    ul {
+      width: fit-content;
+      margin: 1.25rem auto;
+      padding-left: 1.4rem;
+      text-align: left;
+    }
+
+    li + li { margin-top: .4rem; }
+    .signature { margin-bottom: 0; font-style: italic; }
+  </style>
+</head>
+<body>
+  <main class="letter">
+    <p class="mushroom" aria-hidden="true">🍄</p>
+    <h1>A little letter for you</h1>
+    <p>I miss you. I have a proposition.</p>
+
+    <details>
+      <summary>Open your invitation</summary>
+      <h2>Will you come visit me in Pittsburgh?</h2>
+      <p>I want a whole weekend with you. Here’s what I’m thinking:</p>
+      <ul>
+        <li>Coffee and a slow morning together</li>
+        <li>A ride up the incline to look out over the city</li>
+        <li>Dinner and a movie curled up on the couch</li>
+      </ul>
+      <p>Text me a weekend that works for you. I’ll plan the date.</p>
+      <p class="signature">Love, Logan ♡</p>
+    </details>
+  </main>
+</body>
+</html>
